@@ -9,6 +9,9 @@ import { Plus, Edit2, Trash2, Package, MapPin, Search } from 'lucide-react';
 import { TrackingData, TimelineEvent } from '@/lib/db';
 
 export default function AdminDashboard() {
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [passwordInput, setPasswordInput] = useState('');
+
     const [trackings, setTrackings] = useState<TrackingData[]>([]);
     const [loading, setLoading] = useState(true);
     const [view, setView] = useState<'list' | 'create' | 'edit'>('list');
@@ -34,8 +37,10 @@ export default function AdminDashboard() {
     });
 
     useEffect(() => {
-        fetchTrackings();
-    }, []);
+        if (isAuthenticated) {
+            fetchTrackings();
+        }
+    }, [isAuthenticated]);
 
     const fetchTrackings = async () => {
         try {
@@ -114,6 +119,43 @@ export default function AdminDashboard() {
             console.error('Error deleting tracking:', error);
         }
     };
+
+    const handleLogin = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (passwordInput === 'Chidex123#') {
+            setIsAuthenticated(true);
+        } else {
+            alert('Invalid admin password');
+            setPasswordInput('');
+        }
+    };
+
+    if (!isAuthenticated) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center p-4">
+                <Card className="w-full max-w-sm">
+                    <CardHeader>
+                        <CardTitle className="text-center">Restricted Access</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <form onSubmit={handleLogin} className="space-y-4">
+                            <div className="space-y-2">
+                                <Label>Admin Password</Label>
+                                <Input
+                                    type="password"
+                                    autoFocus
+                                    required
+                                    value={passwordInput}
+                                    onChange={(e) => setPasswordInput(e.target.value)}
+                                />
+                            </div>
+                            <Button type="submit" className="w-full">Login</Button>
+                        </form>
+                    </CardContent>
+                </Card>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-background p-8 pt-32">
