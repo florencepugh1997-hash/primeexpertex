@@ -5,22 +5,39 @@ import { Button } from '@/components/ui/button';
 import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/footer';
 import { TrackingTimeline } from '@/components/tracking-timeline';
-import { trackingData } from '@/lib/data';
+
 import { Search, MapPin, User, Package as PackageIcon } from 'lucide-react';
 
 export default function TrackingPage() {
   const [trackingNumber, setTrackingNumber] = useState('');
   const [showResults, setShowResults] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
+  const [trackingData, setTrackingData] = useState<any>(null);
+  const [error, setError] = useState('');
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     if (trackingNumber.trim()) {
       setIsSearching(true);
-      // Simulate API call
-      setTimeout(() => {
-        setShowResults(true);
+      setError('');
+      try {
+        const res = await fetch(`/api/tracking/${trackingNumber.trim()}`);
+        const data = await res.json();
+
+        if (res.ok) {
+          setTrackingData(data);
+          setShowResults(true);
+        } else {
+          setTrackingData(null);
+          setShowResults(false);
+          setError('We are currently processing your shipment details. Your tracking info will be available here soon. Please check back later!');
+        }
+      } catch (err) {
+        setTrackingData(null);
+        setShowResults(false);
+        setError('Failed to fetch tracking data');
+      } finally {
         setIsSearching(false);
-      }, 600);
+      }
     }
   };
 
@@ -70,8 +87,16 @@ export default function TrackingPage() {
             </Button>
           </div>
 
+          {/* Error / Waiting Message */}
+          {error && (
+            <div className="mb-8 p-6 bg-primary/10 text-primary rounded-lg text-center border border-primary/20 animate-fadeIn">
+              <PackageIcon className="mx-auto mb-3 h-8 w-8 opacity-80" />
+              <p className="font-medium text-lg">{error}</p>
+            </div>
+          )}
+
           {/* Results */}
-          {showResults && (
+          {showResults && trackingData && (
             <div className="space-y-8 animate-fadeIn">
               {/* Status Overview */}
               <div className="bg-card border border-border rounded-lg p-8">
@@ -107,7 +132,10 @@ export default function TrackingPage() {
                       </div>
                       <div>
                         <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">To</p>
-                        <p className="text-sm text-foreground font-medium">{trackingData.recipient}</p>
+                        <p className="text-sm text-foreground font-medium">
+                          {trackingData.recipient}
+                          {trackingData.destinationCountry && <>, {trackingData.destinationCountry}</>}
+                        </p>
                       </div>
                     </div>
                   </div>

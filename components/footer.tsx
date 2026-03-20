@@ -122,7 +122,7 @@ export function Footer() {
         {/* Social Links */}
         <div className="border-t border-sidebar-border pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-sidebar-foreground/70">
-            © 2026 PrimeExpertex. All rights reserved.
+            © 2026 PrimeExpertex. <Link href="/admin" className="hover:text-sidebar-foreground transition-colors">All rights reserved.</Link>
           </p>
           <div className="flex gap-4 mt-4 md:mt-0">
             <a href="#" className="text-sidebar-foreground hover:text-primary transition-colors">

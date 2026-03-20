@@ -3,6 +3,7 @@ import { Check, Circle } from 'lucide-react';
 interface TimelineEvent {
   status: string;
   location: string;
+  country?: string;
   timestamp: string;
   completed: boolean;
 }
@@ -19,11 +20,10 @@ export function TrackingTimeline({ events }: TrackingTimelineProps) {
           {/* Timeline Icon */}
           <div className="flex flex-col items-center">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${
-                event.completed
-                  ? 'bg-primary border-primary'
-                  : 'border-border bg-background'
-              }`}
+              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 ${event.completed
+                ? 'bg-primary border-primary'
+                : 'border-border bg-background'
+                }`}
             >
               {event.completed ? (
                 <Check size={16} className="text-primary-foreground" />
@@ -41,7 +41,9 @@ export function TrackingTimeline({ events }: TrackingTimelineProps) {
             <h4 className={`font-bold ${event.completed ? 'text-foreground' : 'text-muted-foreground'}`}>
               {event.status}
             </h4>
-            <p className="text-sm text-muted-foreground">{event.location}</p>
+            <p className="text-sm text-muted-foreground">
+              {event.location}{event.country ? `, ${event.country}` : ''}
+            </p>
             <p className="text-xs text-muted-foreground/50 mt-1">{event.timestamp}</p>
           </div>
         </div>
