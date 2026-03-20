@@ -23,8 +23,9 @@ export default function AdminDashboard() {
         sender: '',
         recipient: '',
         destinationCountry: '',
+        packageName: '',
         estimatedDelivery: '',
-        status: 'Order Received'
+        status: 'In Transit'
     });
 
     // New Event Form State
@@ -69,7 +70,7 @@ export default function AdminDashboard() {
             if (res.ok) {
                 setNewTracking({
                     trackingNumber: '', sender: '', recipient: '',
-                    destinationCountry: '', estimatedDelivery: '', status: 'Order Received'
+                    destinationCountry: '', packageName: '', estimatedDelivery: '', status: 'In Transit'
                 });
                 setView('list');
                 fetchTrackings();
@@ -268,6 +269,26 @@ export default function AdminDashboard() {
                                             placeholder="e.g. United States"
                                             value={newTracking.destinationCountry}
                                             onChange={(e) => setNewTracking({ ...newTracking, destinationCountry: e.target.value })}
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label>Package Name / Description</Label>
+                                        <Input
+                                            required
+                                            placeholder="e.g. Electronics, Clothing"
+                                            value={newTracking.packageName}
+                                            onChange={(e) => setNewTracking({ ...newTracking, packageName: e.target.value })}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-2">
+                                        <Label>Initial Status</Label>
+                                        <Input
+                                            required
+                                            placeholder="e.g. In Transit"
+                                            value={newTracking.status}
+                                            onChange={(e) => setNewTracking({ ...newTracking, status: e.target.value })}
                                         />
                                     </div>
                                     <div className="space-y-2">

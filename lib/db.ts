@@ -14,6 +14,7 @@ export interface TrackingData {
     sender: string;
     recipient: string;
     destinationCountry: string;
+    packageName?: string;
     createdAt: string;
     estimatedDelivery: string;
     events: TimelineEvent[];
